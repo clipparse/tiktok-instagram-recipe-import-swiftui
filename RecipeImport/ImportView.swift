@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Paste a TikTok or Instagram link, import it, and show the recipe.
+/// Paste a TikTok, Instagram, or YouTube Shorts link, import it, and show the recipe.
 struct ImportView: View {
     @StateObject private var model = RecipeImportModel()
     @State private var link = ""
@@ -9,7 +9,7 @@ struct ImportView: View {
         NavigationView {
             Form {
                 Section {
-                    TextField("TikTok or Instagram link", text: $link)
+                    TextField("TikTok, Instagram, or YouTube Shorts link", text: $link)
                         .keyboardType(.URL)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -26,7 +26,7 @@ struct ImportView: View {
                     }
                     .disabled(link.isEmpty || model.isImporting)
                 } footer: {
-                    Text("You can also share a post to this app from TikTok or Instagram.")
+                    Text("You can also share a post to this app from TikTok, Instagram, or YouTube Shorts.")
                 }
 
                 ImportResult(model: model)

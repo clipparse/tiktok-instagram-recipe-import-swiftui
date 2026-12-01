@@ -22,13 +22,13 @@ final class ShareViewController: UIViewController {
             .attachments?
             .first { $0.hasItemConformingToTypeIdentifier(UTType.url.identifier) }
         guard let provider else {
-            model.message = "Share a TikTok or Instagram link."
+            model.message = "Share a TikTok, Instagram, or YouTube Shorts link."
             return
         }
         provider.loadItem(forTypeIdentifier: UTType.url.identifier) { [model] item, _ in
             Task { @MainActor in
                 guard let url = item as? URL else {
-                    model.message = "Share a TikTok or Instagram link."
+                    model.message = "Share a TikTok, Instagram, or YouTube Shorts link."
                     return
                 }
                 await model.importRecipe(from: url.absoluteString)

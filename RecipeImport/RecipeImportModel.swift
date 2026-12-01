@@ -1,8 +1,8 @@
 import ClipParse
 import Foundation
 
-/// Imports a recipe from a TikTok or Instagram link, and keeps either the
-/// recipe or a message to show the user.
+/// Imports a recipe from a TikTok, Instagram, or YouTube Shorts link, and
+/// keeps either the recipe or a message to show the user.
 @MainActor
 final class RecipeImportModel: ObservableObject {
     @Published var recipe: ClipParse.Recipe?
@@ -42,7 +42,7 @@ final class RecipeImportModel: ObservableObject {
 func importErrorMessage(for error: Error) -> String {
     switch error {
     case ClipParseError.unsupportedPlatform:
-        return "Only TikTok and Instagram links are supported."
+        return "Only TikTok, Instagram, and YouTube Shorts links are supported."
     case ClipParseError.postUnavailable:
         return "This post was deleted, is private, or doesn't exist."
     case ClipParseError.unauthorized, ClipParseError.invalidAPIKey, ClipParseError.apiKeyRevoked:
